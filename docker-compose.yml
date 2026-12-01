@@ -200,7 +200,7 @@ services:
     networks: [klipgard]
 
   klipgard-db:
-    image: postgres:16.15-alpine3.24
+    image: postgres:16.16-alpine3.24
     restart: unless-stopped
     environment:
       POSTGRES_DB: klipgard
@@ -219,7 +219,7 @@ services:
       retries: 30
 
   redis:
-    image: redis:7.4.11-alpine3.21
+    image: redis:7.4.12-alpine3.21
     restart: unless-stopped
     command: ["redis-server", "--appendonly", "yes"]
     user: "999:999"
@@ -287,7 +287,7 @@ services:
   # certificate either way. It also works out the address cameras use, and
   # stops the start with a message when there is none.
   init-certs:
-    image: alpine:3.24.2
+    image: alpine:3.24.4
     environment:
       # The camera address is FTP_HOST, or the IP address in PUBLIC_URL when
       # FTP_HOST is empty (docker/ftp-host.sh).
@@ -305,7 +305,7 @@ services:
   # Off until "https" is added to COMPOSE_PROFILES in .env; README.md ("HTTPS
   # and access from outside your network") has the steps.
   caddy:
-    image: caddy:2.11.7-alpine
+    image: caddy:2.11.9-alpine
     profiles: [https]
     restart: unless-stopped
     environment:
